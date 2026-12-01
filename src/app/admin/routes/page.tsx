@@ -85,7 +85,7 @@ export default function RoutesPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Routes" subtitle="Pickup routes bring students to school. Drop routes take them home. Stop order follows the selection order." />
+      <PageHeader title="Routes" subtitle="Pickup routes bring students to school. Drop routes take them home. Drag stops to set the travel order." />
       {routes.error ? <Notice>{routes.error}</Notice> : null}
       {message ? <Notice tone={message.includes("saved") || message.includes("deleted") ? "ok" : "error"}>{message}</Notice> : null}
       <Panel>
@@ -112,6 +112,7 @@ export default function RoutesPage() {
             emptyMatch="No stops match that search."
             emptyOptions="Add a stop first."
             max={40}
+            sortable
           />
           <div className="flex items-end gap-3">
             <PrimaryButton>{editing ? "Save changes" : "Add route"}</PrimaryButton>

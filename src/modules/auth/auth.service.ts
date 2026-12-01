@@ -175,4 +175,48 @@ export async function currentProfile(user: AuthUser) {
   return { user, school };
 }
 
+export const updateProfileSchema = z.object({
+  name: z.string().trim().min(2, "Name must be at least 2 characters.").max(120).optional(),
+  phone: z.string().trim().min(8, "Phone must be at least 8 digits.").max(20).optional(),
+});
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().trim().min(1, "Enter your current password.").max(80),
+    newPassword: passwordSchema,
+    confirmPassword: z.string().trim().min(1, "Confirm the new password.").max(80),
+  })
+  .superRefine((value, ctx) => {
+    if (value.newPassword !== value.confirmPassword) {
+      ctx.addIssue({ code: "custom", message: "New password and confirmation do not match.", path: ["confirmPassword"] });
+    }
+    if (value.currentPassword === value.newPassword) {
+      ctx.addIssue({ code: "custom", message: "Choose a new password that is different from the current one.", path: ["newPassword"] });
+    }
+  });
+
+export async function updateOwnProfile(user: AuthUser, input: z.infer<typeof updateProfileSchema>) {
+  const account = await User.findById(user.id);
+  if (!account || account.status !== "ACTIVE") throw new AppError(401, "UNAUTHORIZED", "Account is not active.");
+  if (input.name !== undefined) account.name = input.name;
+  if (input.phone !== undefined) account.phone = input.phone;
+  await account.save();
+  return { user: publicUser(account) };
+}
+
+export async function changeOwnPassword(user: AuthUser, input: z.infer<typeof changePasswordSchema>) {
+  const account = await User.findById(user.id);
+  if (!account || account.status !== "ACTIVE") throw new AppError(401, "UNAUTHORIZED", "Account is not active.");
+  const matches = await verifyPassword(input.currentPassword, account.passwordHash);
+  if (!matches) {
+    throw new AppError(400, "VALIDATION_ERROR", "Current password is incorrect.", {
+      fieldErrors: { currentPassword: ["Current password is incorrect."] },
+    });
+  }
+  account.passwordHash = await hashPassword(input.newPassword);
+  account.refreshTokenSessions = [];
+  await account.save();
+  return { changed: true };
+}
+
 export { hashPassword, passwordSchema };

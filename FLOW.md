@@ -29,6 +29,8 @@ Atlas website login is separate from this console. If sign-in says the database 
 
 A platform admin uses **Platform admin**, then picks **ABC Public School** in the header. Later screens use that school. A school admin has no school selector. Their account is already mapped to ABC Public School.
 
+After sign-in, open **Account → Profile** (or **Profile** in the header) to update your name, phone, and password. Use the password the admin set at create time once, then change it yourself. Changing the password signs other devices out.
+
 The header picker lists every entity grouped as **Schools**, **Companies**, **Fleets**, and **Transport agencies**. It loads fresh each time it opens, so a newly created entity appears without a reload. It shows the first 6 of each group; type in its search box to find the rest on the server. The picker remembers one of each kind. School screens use the school, company screens use the company, fleet screens use the fleet, and agency screens use the agency. Choosing an entity of a different kind from the current screen opens **Overview** for that entity.
 
 ## 2. Add a school
@@ -63,7 +65,7 @@ Walk the sidebar in this order. Each step depends on the one before it. A platfo
 6. **Vehicles** — bus or van, with the driver and attendant who may run it.
 7. **Student mapping** — choose that vehicle and the students who ride it. A student is listed on one vehicle.
 8. **Stops** — place the stop with the map pin, then confirm it. Do not type latitude and longitude.
-9. **Routes** — direction `PICKUP` or `DROP`, vehicle, ordered stops, and `HH:mm` times.
+9. **Routes** — direction `PICKUP` or `DROP`, vehicle, ordered stops (drag to rearrange), and `HH:mm` times.
 10. **Assignments** — which student rides which route and stop. This is what puts them on a trip roster.
 11. **Trips** — empty until a driver starts one. These are daily school-bus trips.
 12. **Tours** — a picnic or outing on a date with buses, coordinators, student roster, BLE headcounts, found/missing alerts, and an end report. A tour is not a daily bus trip.

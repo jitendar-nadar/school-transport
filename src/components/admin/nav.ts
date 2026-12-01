@@ -33,6 +33,7 @@ import {
   Sun,
   Tent,
   Truck,
+  UserRound,
   Users,
   Wallet,
   Warehouse,
@@ -141,9 +142,10 @@ export const navGroups: Array<{ label: string; roles: string[]; scope?: EntityKi
   },
   {
     label: "Account",
-    roles: ["SCHOOL_ADMIN", "COMPANY_ADMIN", "FLEET_ADMIN", "AGENCY_ADMIN"],
+    roles: ["PLATFORM_ADMIN", "SCHOOL_ADMIN", "COMPANY_ADMIN", "COMPANY_HR", "FLEET_ADMIN", "AGENCY_ADMIN", "EMPLOYEE"],
     links: [
-      { href: "/admin/my-billing", label: "Billing", icon: Wallet },
+      { href: "/admin/profile", label: "Profile", icon: UserRound },
+      { href: "/admin/my-billing", label: "Billing", icon: Wallet, tenantOnly: true },
     ],
   },
 ];
